@@ -61,6 +61,7 @@ class LoginActivity : AppCompatActivity() {
                                             val sharedPreferences = getSharedPreferences("SiManDatPrefs", MODE_PRIVATE)
                                             sharedPreferences.edit().apply {
                                                 putBoolean("isLogin", true)
+                                                putLong("userId", user.id ?: -1L)
                                                 putString("userName", user.nama)
                                                 putString("userEmail", user.email)
                                                 putString("userRole", user.role)

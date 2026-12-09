@@ -3,8 +3,10 @@ package com.example.obt_scones.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.obt_scones.R
 import com.example.obt_scones.model.TenagaKerjaModel
 
@@ -16,6 +18,7 @@ class TenagaKerjaAdapter(
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvNama: TextView = itemView.findViewById(R.id.tvNamaPeserta)
         val tvNik: TextView = itemView.findViewById(R.id.tvNikPeserta)
+        val ivAvatar: ImageView = itemView.findViewById(R.id.ivAvatarPeserta)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -27,6 +30,12 @@ class TenagaKerjaAdapter(
         val item = list[position]
         holder.tvNama.text = item.nama ?: "Tanpa Nama"
         holder.tvNik.text = "NIK: ${item.nik ?: "-"}"
+        Glide.with(holder.itemView)
+            .load(item.foto)
+            .placeholder(R.drawable.userlogin)
+            .error(R.drawable.userlogin)
+            .centerCrop()
+            .into(holder.ivAvatar)
         holder.itemView.setOnClickListener { onItemClick(item) }
     }
 

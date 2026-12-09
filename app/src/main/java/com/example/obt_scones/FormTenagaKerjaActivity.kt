@@ -1,6 +1,7 @@
 package com.example.obt_scones
 
 import android.app.DatePickerDialog
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -9,9 +10,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.bumptech.glide.Glide
 import com.example.obt_scones.data.api.SupabaseClient
+import com.example.obt_scones.data.api.SupabaseStorage
 import com.example.obt_scones.databinding.ActivityFormTenagaKerjaBinding
 import com.example.obt_scones.model.TenagaKerjaModel
+import com.example.obt_scones.utils.ImageUtils
+import com.example.obt_scones.utils.PhotoPicker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -26,6 +32,14 @@ class FormTenagaKerjaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityFormTenagaKerjaBinding
     private var isEditMode = false
     private var recordId: Long = -1
+
+    // Pertemuan 14: foto tenaga kerja (Kamera / Galeri)
+    private var existingFoto: String? = null
+    private var selectedFotoUri: Uri? = null
+    private val photoPicker = PhotoPicker(this, { this }) { uri ->
+        selectedFotoUri = uri
+        Glide.with(this).load(uri).centerCrop().into(binding.ivFoto)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,8 +72,18 @@ class FormTenagaKerjaActivity : AppCompatActivity() {
             binding.etTanggalLahir.setText(intent.getStringExtra("EXTRA_TANGGALLAHIR"))
             binding.etAlamat.setText(intent.getStringExtra("EXTRA_ALAMAT"))
             binding.etPendidikan.setText(intent.getStringExtra("EXTRA_PENDIDIKAN"))
-            binding.etFoto.setText(intent.getStringExtra("EXTRA_FOTO"))
+            existingFoto = intent.getStringExtra("EXTRA_FOTO")?.ifEmpty { null }
+            if (existingFoto != null) {
+                Glide.with(this).load(existingFoto)
+                    .placeholder(R.drawable.userlogin)
+                    .error(R.drawable.userlogin)
+                    .centerCrop()
+                    .into(binding.ivFoto)
+            }
         }
+
+        binding.btnPilihFoto.setOnClickListener { photoPicker.show() }
+        binding.ivFoto.setOnClickListener { photoPicker.show() }
 
         binding.btnSave.setOnClickListener {
             val nik = binding.etNik.text.toString().trim()
@@ -69,11 +93,28 @@ class FormTenagaKerjaActivity : AppCompatActivity() {
             val tanggalLahir = binding.etTanggalLahir.text.toString().trim()
             val alamat = binding.etAlamat.text.toString().trim()
             val pendidikan = binding.etPendidikan.text.toString().trim()
-            val foto = binding.etFoto.text.toString().trim()
 
-            if (nik.isNotEmpty() && nama.isNotEmpty()) {
+            if (nik.isEmpty() || nama.isEmpty()) {
+                Toast.makeText(this, "NIK dan Nama wajib diisi!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            setLoading(true)
+            lifecycleScope.launch {
+                // 1. Upload foto baru (jika ada) ke Supabase Storage
+                val fotoUrl = try {
+                    selectedFotoUri?.let { uri ->
+                        val bytes = ImageUtils.compressToJpeg(this@FormTenagaKerjaActivity, uri)
+                        SupabaseStorage.uploadImage("tenaga_kerja/${nik}_${System.currentTimeMillis()}.jpg", bytes)
+                    } ?: existingFoto
+                } catch (e: Exception) {
+                    Toast.makeText(this@FormTenagaKerjaActivity, "Gagal upload foto: ${e.message}", Toast.LENGTH_LONG).show()
+                    setLoading(false)
+                    return@launch
+                }
+
+                // 2. Simpan data beserta URL foto ke tabel tenaga_kerja
                 val currentTimestamp = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
-
                 val data = TenagaKerjaModel(
                     id = if (isEditMode) recordId else null,
                     nik = nik,
@@ -85,18 +126,11 @@ class FormTenagaKerjaActivity : AppCompatActivity() {
                     alamat = alamat.ifEmpty { "-" },
                     pendidikan_terakhir = pendidikan.ifEmpty { "-" },
                     status_pekerjaan = "Belum Bekerja",
-                    foto = foto.ifEmpty { null },
+                    foto = fotoUrl,
                     created_at = currentTimestamp,
                     updated_at = currentTimestamp
                 )
-
-                if (isEditMode) {
-                    updateData(data)
-                } else {
-                    insertData(data)
-                }
-            } else {
-                Toast.makeText(this, "NIK dan Nama wajib diisi!", Toast.LENGTH_SHORT).show()
+                saveData(data)
             }
         }
 
@@ -117,43 +151,34 @@ class FormTenagaKerjaActivity : AppCompatActivity() {
         }, year, month, day).show()
     }
 
-    private fun insertData(data: TenagaKerjaModel) {
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val response = SupabaseClient.apiService.insertTenagaKerja(data)
-                withContext(Dispatchers.Main) {
-                    if (response.isSuccessful) {
-                        Toast.makeText(this@FormTenagaKerjaActivity, "Berhasil Menambah Data!", Toast.LENGTH_SHORT).show()
-                        finish()
-                    } else {
-                        Toast.makeText(this@FormTenagaKerjaActivity, "Gagal Menambah Data", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            } catch (e: Exception) {
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@FormTenagaKerjaActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
+    private fun setLoading(loading: Boolean) {
+        binding.btnSave.isEnabled = !loading
+        binding.btnDelete.isEnabled = !loading
+        binding.btnPilihFoto.isEnabled = !loading
+        binding.btnSave.text = if (loading) "Menyimpan..." else "Simpan Data"
     }
 
-    private fun updateData(data: TenagaKerjaModel) {
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val response = SupabaseClient.apiService.updateTenagaKerja("eq.$recordId", data)
-                withContext(Dispatchers.Main) {
-                    if (response.isSuccessful) {
-                        Toast.makeText(this@FormTenagaKerjaActivity, "Berhasil Update Data!", Toast.LENGTH_SHORT).show()
-                        finish()
-                    } else {
-                        Toast.makeText(this@FormTenagaKerjaActivity, "Gagal Update Data", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            } catch (e: Exception) {
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@FormTenagaKerjaActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+    private suspend fun saveData(data: TenagaKerjaModel) {
+        try {
+            val response = withContext(Dispatchers.IO) {
+                if (isEditMode) {
+                    SupabaseClient.apiService.updateTenagaKerja("eq.$recordId", data)
+                } else {
+                    SupabaseClient.apiService.insertTenagaKerja(data)
                 }
             }
+            if (response.isSuccessful) {
+                val pesan = if (isEditMode) "Berhasil Update Data!" else "Berhasil Menambah Data!"
+                Toast.makeText(this, pesan, Toast.LENGTH_SHORT).show()
+                finish()
+            } else {
+                val pesan = if (isEditMode) "Gagal Update Data" else "Gagal Menambah Data"
+                Toast.makeText(this, pesan, Toast.LENGTH_SHORT).show()
+                setLoading(false)
+            }
+        } catch (e: Exception) {
+            Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            setLoading(false)
         }
     }
 

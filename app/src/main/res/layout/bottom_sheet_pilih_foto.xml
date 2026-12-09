@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/app_surface"
+    android:orientation="vertical"
+    android:paddingTop="20dp"
+    android:paddingBottom="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="8dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Pilih Foto"
+        android:textColor="@color/app_text_primary"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/btnSheetKamera"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="?attr/selectableItemBackground"
+        android:drawableStart="@android:drawable/ic_menu_camera"
+        android:drawablePadding="16dp"
+        android:drawableTint="@color/primary_sky_blue"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        android:text="Ambil dari Kamera"
+        android:textColor="@color/app_text_primary"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/btnSheetGaleri"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="?attr/selectableItemBackground"
+        android:drawableStart="@android:drawable/ic_menu_gallery"
+        android:drawablePadding="16dp"
+        android:drawableTint="@color/primary_sky_blue"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        android:text="Pilih dari Galeri"
+        android:textColor="@color/app_text_primary"
+        android:textSize="16sp" />
+</LinearLayout>

@@ -6,8 +6,9 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object SupabaseClient {
-    private const val BASE_URL = "https://ewzkasurmywczoyvukag.supabase.co/rest/v1/"
-    private const val API_KEY = "sb_publishable__tu43IwxMGF1MJ21i_neog_fZDJ6uuG"
+    const val PROJECT_URL = "https://ewzkasurmywczoyvukag.supabase.co"
+    private const val BASE_URL = "$PROJECT_URL/rest/v1/"
+    const val API_KEY = "sb_publishable__tu43IwxMGF1MJ21i_neog_fZDJ6uuG"
 
     private val client = OkHttpClient.Builder()
         .addInterceptor(Interceptor { chain ->

@@ -25,11 +25,44 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Pertemuan 14: Foto Tenaga Kerja (Kamera / Galeri) -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivFoto"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_marginTop="20dp"
+            android:background="@color/app_surface"
+            android:contentDescription="Foto Tenaga Kerja"
+            android:padding="2dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/userlogin"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvFormTitle"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.OBTScones.Rounded"
+            app:strokeColor="@color/card_stroke"
+            app:strokeWidth="2dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPilihFoto"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Ambil / Pilih Foto"
+            android:textColor="@color/primary_sky_blue"
+            app:icon="@android:drawable/ic_menu_camera"
+            app:iconTint="@color/primary_sky_blue"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivFoto"
+            app:strokeColor="@color/primary_sky_blue" />
+
         <EditText
             android:id="@+id/etNik"
             android:layout_width="0dp"
             android:layout_height="52dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:background="@drawable/bg_input_rounded"
             android:hint="NIK"
             android:inputType="number"
@@ -38,7 +71,7 @@
             android:textColorHint="#888888"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvFormTitle" />
+            app:layout_constraintTop_toBottomOf="@+id/btnPilihFoto" />
 
         <EditText
             android:id="@+id/etNama"
@@ -130,21 +163,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etAlamat" />
 
-        <EditText
-            android:id="@+id/etFoto"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_input_rounded"
-            android:hint="Path Foto (Opsional, e.g. /images/user.jpg)"
-            android:inputType="textUri"
-            android:paddingHorizontal="16dp"
-            android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/etPendidikan" />
-
         <Button
             android:id="@+id/btnSave"
             android:layout_width="0dp"
@@ -157,7 +175,7 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/etFoto" />
+            app:layout_constraintTop_toBottomOf="@+id/etPendidikan" />
 
         <Button
             android:id="@+id/btnDelete"
