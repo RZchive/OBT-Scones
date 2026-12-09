@@ -37,7 +37,8 @@ class RegisterActivity : AppCompatActivity() {
 
         binding.btnRegister.setOnClickListener {
             val nama = binding.etNama.text.toString().trim()
-            val email = binding.etEmail.text.toString().trim()
+            // Huruf kecil, sama seperti saat Login, agar akun selalu bisa login
+            val email = binding.etEmail.text.toString().trim().lowercase()
             val password = binding.etPassword.text.toString().trim()
 
             if (nama.isNotEmpty() && email.isNotEmpty() && password.isNotEmpty()) {
@@ -58,13 +59,32 @@ class RegisterActivity : AppCompatActivity() {
 
                 CoroutineScope(Dispatchers.IO).launch {
                     try {
+                        // Cek dulu apakah email sudah dipakai akun lain
+                        val existing = SupabaseClient.apiService.getUsers("eq.$email")
+                        if (existing.isSuccessful && !existing.body().isNullOrEmpty()) {
+                            withContext(Dispatchers.Main) {
+                                binding.etEmail.error = "Email sudah terdaftar"
+                                Toast.makeText(this@RegisterActivity, "Email sudah terdaftar, silakan login", Toast.LENGTH_LONG).show()
+                            }
+                            return@launch
+                        }
+
                         val response = SupabaseClient.apiService.registerUser(newUser)
+                        val errorBody = if (response.isSuccessful) null else response.errorBody()?.string()
                         withContext(Dispatchers.Main) {
-                            if (response.isSuccessful) {
-                                Toast.makeText(this@RegisterActivity, "Registrasi Berhasil!", Toast.LENGTH_SHORT).show()
-                                finish()
-                            } else {
-                                Toast.makeText(this@RegisterActivity, "Gagal Registrasi: ${response.errorBody()?.string()}", Toast.LENGTH_LONG).show()
+                            when {
+                                response.isSuccessful -> {
+                                    Toast.makeText(this@RegisterActivity, "Registrasi Berhasil!", Toast.LENGTH_SHORT).show()
+                                    finish()
+                                }
+                                // 23505 = duplicate key (email sudah ada)
+                                errorBody?.contains("23505") == true -> {
+                                    binding.etEmail.error = "Email sudah terdaftar"
+                                    Toast.makeText(this@RegisterActivity, "Email sudah terdaftar, silakan login", Toast.LENGTH_LONG).show()
+                                }
+                                else -> {
+                                    Toast.makeText(this@RegisterActivity, "Gagal Registrasi, coba lagi", Toast.LENGTH_LONG).show()
+                                }
                             }
                         }
                     } catch (e: Exception) {
