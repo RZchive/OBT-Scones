@@ -53,6 +53,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".auth.VerifikasiActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".TenagaKerjaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

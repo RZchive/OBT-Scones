@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.obt_scones.data.api.SupabaseClient
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.example.obt_scones.databinding.ActivityFormPelatihanBinding
 import com.example.obt_scones.model.PelatihanModel
 import kotlinx.coroutines.CoroutineScope
@@ -109,7 +110,7 @@ class FormPelatihanActivity : AppCompatActivity() {
         }
 
         binding.btnDeletePelatihan.setOnClickListener {
-            deleteData()
+            confirmDelete()
         }
     }
 
@@ -163,6 +164,17 @@ class FormPelatihanActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    // Dialog konfirmasi sebelum data benar-benar dihapus
+    private fun confirmDelete() {
+        val nama = binding.etNamaPelatihan.text.toString().ifBlank { "pelatihan ini" }
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Hapus Pelatihan?")
+            .setMessage("Data \"$nama\" akan dihapus permanen dan tidak bisa dikembalikan.")
+            .setNegativeButton("Batal", null)
+            .setPositiveButton("Hapus") { _, _ -> deleteData() }
+            .show()
     }
 
     private fun deleteData() {

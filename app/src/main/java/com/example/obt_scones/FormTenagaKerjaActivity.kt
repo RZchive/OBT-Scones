@@ -18,6 +18,7 @@ import com.example.obt_scones.databinding.ActivityFormTenagaKerjaBinding
 import com.example.obt_scones.model.TenagaKerjaModel
 import com.example.obt_scones.utils.ImageUtils
 import com.example.obt_scones.utils.PhotoPicker
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -135,7 +136,7 @@ class FormTenagaKerjaActivity : AppCompatActivity() {
         }
 
         binding.btnDelete.setOnClickListener {
-            deleteData()
+            confirmDelete()
         }
     }
 
@@ -180,6 +181,17 @@ class FormTenagaKerjaActivity : AppCompatActivity() {
             Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             setLoading(false)
         }
+    }
+
+    // Dialog konfirmasi sebelum data benar-benar dihapus
+    private fun confirmDelete() {
+        val nama = binding.etNama.text.toString().ifBlank { "tenaga kerja ini" }
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Hapus Data Tenaga Kerja?")
+            .setMessage("Data \"$nama\" akan dihapus permanen dan tidak bisa dikembalikan.")
+            .setNegativeButton("Batal", null)
+            .setPositiveButton("Hapus") { _, _ -> deleteData() }
+            .show()
     }
 
     private fun deleteData() {
