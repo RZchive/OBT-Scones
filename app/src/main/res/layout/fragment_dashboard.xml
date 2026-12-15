@@ -44,7 +44,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="Sistem Informasi Manajemen Data Tenaga Kerja"
-                    android:textColor="#E0F7FA"
+                    android:textColor="@color/text_on_primary_soft"
                     android:textSize="14sp" />
             </LinearLayout>
 

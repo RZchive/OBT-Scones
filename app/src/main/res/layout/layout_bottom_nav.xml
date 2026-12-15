@@ -28,7 +28,7 @@
             android:layout_height="22dp"
             android:contentDescription="Dashboard"
             android:src="@android:drawable/ic_menu_myplaces"
-            app:tint="#666666" />
+            app:tint="@color/app_text_secondary" />
 
         <TextView
             android:id="@+id/tvNavDashboard"
@@ -36,7 +36,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="Dashboard"
-            android:textColor="#666666"
+            android:textColor="@color/app_text_secondary"
             android:textSize="10sp" />
     </LinearLayout>
 
@@ -57,7 +57,7 @@
             android:layout_height="22dp"
             android:contentDescription="Profil LPK"
             android:src="@android:drawable/ic_menu_agenda"
-            app:tint="#666666" />
+            app:tint="@color/app_text_secondary" />
 
         <TextView
             android:id="@+id/tvNavProfil"
@@ -65,7 +65,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="Profil LPK"
-            android:textColor="#666666"
+            android:textColor="@color/app_text_secondary"
             android:textSize="10sp" />
     </LinearLayout>
 
@@ -86,7 +86,7 @@
             android:layout_height="22dp"
             android:contentDescription="Peserta"
             android:src="@android:drawable/ic_menu_manage"
-            app:tint="#666666" />
+            app:tint="@color/app_text_secondary" />
 
         <TextView
             android:id="@+id/tvNavPeserta"
@@ -94,7 +94,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="Peserta"
-            android:textColor="#666666"
+            android:textColor="@color/app_text_secondary"
             android:textSize="10sp" />
     </LinearLayout>
 
@@ -115,7 +115,7 @@
             android:layout_height="22dp"
             android:contentDescription="Developer"
             android:src="@android:drawable/ic_menu_info_details"
-            app:tint="#666666" />
+            app:tint="@color/app_text_secondary" />
 
         <TextView
             android:id="@+id/tvNavDeveloper"
@@ -123,7 +123,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="Developer"
-            android:textColor="#666666"
+            android:textColor="@color/app_text_secondary"
             android:textSize="10sp" />
     </LinearLayout>
 

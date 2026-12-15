@@ -13,4 +13,16 @@
     <color name="app_text_primary">#000000</color>
     <color name="app_text_secondary">#666666</color>
     <color name="card_stroke">#E0E0E0</color>
+    <color name="text_hint">#888888</color>
+    <color name="button_neutral">#888888</color>
+    <color name="status_error">#FF5252</color>
+    <color name="status_success">#2E7D32</color>
+    <color name="chip_background">#E3F4FB</color>
+    <color name="status_success_bg">#E8F5E9</color>
+
+    <!-- Warna tetap (tidak berubah di dark mode) -->
+    <color name="primary_sky_blue_dark">#2A85B0</color>
+    <color name="text_on_primary_soft">#E0F7FA</color>
+    <color name="input_background">#F5F5F5</color>
+    <color name="input_stroke">#E0E0E0</color>
 </resources>

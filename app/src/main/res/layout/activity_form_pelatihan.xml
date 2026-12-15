@@ -35,7 +35,7 @@
             android:inputType="text"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvFormTitle" />
@@ -73,7 +73,7 @@
             android:inputType="text"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/spinnerJenis" />
@@ -88,7 +88,7 @@
             android:inputType="text"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etJurusan" />
@@ -103,7 +103,7 @@
             android:inputType="number"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etDeskripsi" />
@@ -119,7 +119,7 @@
             android:hint="Tanggal Mulai (Pilih Tanggal)"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etKuota" />
@@ -135,7 +135,7 @@
             android:hint="Tanggal Selesai (Pilih Tanggal)"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etTanggalMulai" />
@@ -159,7 +159,7 @@
             android:layout_width="0dp"
             android:layout_height="54dp"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#FF5252"
+            android:backgroundTint="@color/status_error"
             android:text="Hapus Pelatihan"
             android:textColor="@color/white"
             android:textSize="16sp"

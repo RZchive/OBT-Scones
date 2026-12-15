@@ -68,7 +68,7 @@
             android:inputType="number"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/btnPilihFoto" />
@@ -83,7 +83,7 @@
             android:inputType="textPersonName"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etNik" />
@@ -98,7 +98,7 @@
             android:inputType="textEmailAddress"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etNama" />
@@ -113,7 +113,7 @@
             android:inputType="phone"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etEmail" />
@@ -128,7 +128,7 @@
             android:inputType="date"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etNoHp" />
@@ -143,7 +143,7 @@
             android:inputType="textPostalAddress"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etTanggalLahir" />
@@ -158,7 +158,7 @@
             android:inputType="text"
             android:paddingHorizontal="16dp"
             android:textColor="@color/app_text_primary"
-            android:textColorHint="#888888"
+            android:textColorHint="@color/text_hint"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/etAlamat" />
@@ -182,7 +182,7 @@
             android:layout_width="0dp"
             android:layout_height="54dp"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#FF5252"
+            android:backgroundTint="@color/status_error"
             android:text="Hapus Data"
             android:textColor="@color/white"
             android:textSize="16sp"
