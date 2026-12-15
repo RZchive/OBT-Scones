@@ -1,6 +1,7 @@
 package com.example.obt_scones
 
 import android.content.Intent
+import com.example.obt_scones.utils.ThemeHelper
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -17,6 +18,8 @@ class SplashActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySplashBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Terapkan tema yang terakhir dipilih (Terang / Gelap / Ikuti Sistem)
+        ThemeHelper.applySaved(this)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 

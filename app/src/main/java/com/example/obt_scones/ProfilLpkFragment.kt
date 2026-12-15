@@ -18,6 +18,7 @@ import com.example.obt_scones.data.api.SupabaseClient
 import com.example.obt_scones.data.api.SupabaseStorage
 import com.example.obt_scones.utils.ImageUtils
 import com.example.obt_scones.utils.PhotoPicker
+import com.example.obt_scones.utils.ThemeHelper
 import kotlinx.coroutines.launch
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
@@ -64,16 +65,18 @@ class ProfilLpkFragment : Fragment() {
         binding.ivFotoProfil.setOnClickListener { photoPicker.show() }
         binding.fabGantiFoto.setOnClickListener { photoPicker.show() }
 
-        // Set initial switch state based on current night mode
-        val currentNightMode = AppCompatDelegate.getDefaultNightMode()
-        binding.switchDarkMode.isChecked = (currentNightMode == AppCompatDelegate.MODE_NIGHT_YES)
+        // Posisi switch selalu mengikuti tema yang sedang aktif
+        binding.switchDarkMode.isChecked = isDarkModeAktif()
 
-        binding.switchDarkMode.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            } else {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-            }
+        // Pakai click listener (bukan checked-change) agar hanya bereaksi saat switch ditekan,
+        // tidak ikut terpicu ketika tampilan dipulihkan setelah tema berubah dari halaman Pengaturan
+        binding.switchDarkMode.setOnClickListener {
+            val isChecked = binding.switchDarkMode.isChecked
+            // Pilihan tema disimpan agar tetap dipakai saat aplikasi dibuka lagi
+            ThemeHelper.setMode(
+                requireContext(),
+                if (isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+            )
 
             // Smooth transition animation when restarting activity while keeping the current tab (Profil)
             activity?.let {
@@ -95,6 +98,10 @@ class ProfilLpkFragment : Fragment() {
             }
         }
 
+        binding.cardPengaturan.setOnClickListener {
+            startActivity(Intent(requireContext(), PengaturanActivity::class.java))
+        }
+
         binding.btnLogout.setOnClickListener {
             sharedPreferences.edit().putBoolean("isLogin", false).apply()
 
@@ -104,6 +111,16 @@ class ProfilLpkFragment : Fragment() {
             startActivity(intent)
             requireActivity().finish()
         }
+    }
+
+    private fun isDarkModeAktif(): Boolean {
+        val uiNight = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
+        return uiNight == android.content.res.Configuration.UI_MODE_NIGHT_YES
+    }
+
+    override fun onResume() {
+        super.onResume()
+        _binding?.switchDarkMode?.isChecked = isDarkModeAktif()
     }
 
     private fun prefs() = requireContext().getSharedPreferences("SiManDatPrefs", Context.MODE_PRIVATE)

@@ -87,6 +87,12 @@
             android:name=".DetailTenagaKerjaActivity"
             android:exported="false" />
         <activity
+            android:name=".PengaturanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FaqActivity"
+            android:exported="false" />
+        <activity
             android:name=".DetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

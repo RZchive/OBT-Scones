@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/app_surface"
+    android:gravity="center_vertical"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="14dp">
+
+    <ImageView
+        android:id="@+id/ivIconPengaturan"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_status_chip"
+        android:contentDescription="Ikon menu"
+        android:padding="9dp"
+        android:src="@android:drawable/ic_menu_preferences"
+        android:tint="@color/primary_sky_blue" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvJudulPengaturan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:text="Judul"
+            android:textColor="@color/app_text_primary"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tvKeteranganPengaturan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Keterangan"
+            android:textColor="@color/app_text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="›"
+        android:textColor="@color/text_hint"
+        android:textSize="24sp" />
+</LinearLayout>
