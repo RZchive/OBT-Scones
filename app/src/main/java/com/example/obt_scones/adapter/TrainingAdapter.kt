@@ -17,6 +17,7 @@ class TrainingAdapter(
         val tvTitle: TextView = itemView.findViewById(R.id.tvTrainingTitle)
         val tvCategory: TextView = itemView.findViewById(R.id.tvTrainingCategory)
         val tvQuota: TextView = itemView.findViewById(R.id.tvTrainingQuota)
+        val tvStatus: TextView = itemView.findViewById(R.id.tvTrainingStatus)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TrainingViewHolder {
@@ -29,6 +30,9 @@ class TrainingAdapter(
         holder.tvTitle.text = item.title
         holder.tvCategory.text = item.category
         holder.tvQuota.text = "Kuota: ${item.quota}"
+        // Label status hanya muncul jika diisi (halaman Pelatihan), tidak di Dashboard
+        holder.tvStatus.visibility = if (item.status != null) View.VISIBLE else View.GONE
+        holder.tvStatus.text = item.status
         holder.itemView.setOnClickListener { onItemClick(item) }
     }
 

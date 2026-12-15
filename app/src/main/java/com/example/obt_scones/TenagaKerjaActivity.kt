@@ -2,23 +2,24 @@ package com.example.obt_scones
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.obt_scones.adapter.TenagaKerjaAdapter
-import com.example.obt_scones.data.api.SupabaseClient
 import com.example.obt_scones.databinding.ActivityTenagaKerjaBinding
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import com.example.obt_scones.viewmodel.TenagaKerjaViewModel
 
 class TenagaKerjaActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityTenagaKerjaBinding
+
+    // State Management: data disimpan di ViewModel, Activity hanya mengamati LiveData
+    private val viewModel: TenagaKerjaViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,48 +41,41 @@ class TenagaKerjaActivity : AppCompatActivity() {
             insets
         }
 
+        binding.rvTenagaKerja.layoutManager = LinearLayoutManager(this)
+        observeViewModel()
+
         binding.btnTambahData.setOnClickListener {
-            val intent = Intent(this, FormTenagaKerjaActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, FormTenagaKerjaActivity::class.java))
         }
     }
 
     override fun onResume() {
         super.onResume()
-        loadData()
+        viewModel.loadTenagaKerja()
     }
 
-    private fun loadData() {
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val response = SupabaseClient.apiService.getTenagaKerja()
-                withContext(Dispatchers.Main) {
-                    if (response.isSuccessful) {
-                        val list = response.body() ?: emptyList()
-                        val adapter = TenagaKerjaAdapter(list) { selected ->
-                            val intent = Intent(this@TenagaKerjaActivity, FormTenagaKerjaActivity::class.java).apply {
-                                putExtra("EXTRA_ID", selected.id ?: -1L)
-                                putExtra("EXTRA_NIK", selected.nik ?: "")
-                                putExtra("EXTRA_NAMA", selected.nama ?: "")
-                                putExtra("EXTRA_EMAIL", selected.email ?: "")
-                                putExtra("EXTRA_NOHP", selected.no_hp ?: "")
-                                putExtra("EXTRA_TANGGALLAHIR", selected.tanggal_lahir ?: "")
-                                putExtra("EXTRA_ALAMAT", selected.alamat ?: "")
-                                putExtra("EXTRA_PENDIDIKAN", selected.pendidikan_terakhir ?: "")
-                                putExtra("EXTRA_FOTO", selected.foto ?: "")
-                            }
-                            startActivity(intent)
-                        }
-                        binding.rvTenagaKerja.layoutManager = LinearLayoutManager(this@TenagaKerjaActivity)
-                        binding.rvTenagaKerja.adapter = adapter
-                    } else {
-                        Toast.makeText(this@TenagaKerjaActivity, "Gagal memuat data", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            } catch (e: Exception) {
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(this@TenagaKerjaActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-                }
+    private fun observeViewModel() {
+        viewModel.tenagaKerja.observe(this) { list ->
+            binding.rvTenagaKerja.adapter = TenagaKerjaAdapter(list) { selected ->
+                val id = selected.id ?: return@TenagaKerjaAdapter
+                val intent = Intent(this, DetailTenagaKerjaActivity::class.java)
+                    .putExtra(DetailTenagaKerjaActivity.EXTRA_ID, id)
+                startActivity(intent)
+            }
+            binding.tvEmptyTenagaKerja.visibility =
+                if (list.isEmpty() && viewModel.isLoading.value != true) View.VISIBLE else View.GONE
+        }
+
+        viewModel.isLoading.observe(this) { loading ->
+            binding.progressTenagaKerja.visibility = if (loading) View.VISIBLE else View.GONE
+            if (loading) binding.tvEmptyTenagaKerja.visibility = View.GONE
+            else if (viewModel.tenagaKerja.value.isNullOrEmpty()) binding.tvEmptyTenagaKerja.visibility = View.VISIBLE
+        }
+
+        viewModel.errorMessage.observe(this) { message ->
+            if (message != null) {
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+                viewModel.clearError()
             }
         }
     }

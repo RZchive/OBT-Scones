@@ -13,9 +13,24 @@
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/app_surface"
-        app:title="CRUD Pelatihan (Supabase)"
+        app:title="Data Pelatihan"
         app:titleTextColor="@color/app_text_primary"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Tabbar: filter pelatihan berdasarkan status -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/app_surface"
+        app:tabMode="scrollable"
+        app:tabGravity="start"
+        app:tabIndicatorColor="@color/primary_sky_blue"
+        app:tabSelectedTextColor="@color/primary_sky_blue"
+        app:tabTextColor="@color/app_text_secondary"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -33,7 +48,7 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbar" />
+        app:layout_constraintTop_toBottomOf="@+id/tabStatus" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvPelatihan"
@@ -48,5 +63,30 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnTambahPelatihan"
         tools:itemCount="3" />
+
+    <ProgressBar
+        android:id="@+id/progressPelatihan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/rvPelatihan"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/rvPelatihan" />
+
+    <TextView
+        android:id="@+id/tvEmptyPelatihan"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:gravity="center"
+        android:text="Belum ada pelatihan pada kategori ini"
+        android:textColor="@color/app_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/rvPelatihan"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/rvPelatihan" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

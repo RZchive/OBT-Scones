@@ -13,7 +13,7 @@
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/app_surface"
-        app:title="CRUD Tenaga Kerja (Supabase)"
+        app:title="Data Tenaga Kerja"
         app:titleTextColor="@color/app_text_primary"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -48,5 +48,30 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/btnTambahData"
         tools:itemCount="3" />
+
+    <ProgressBar
+        android:id="@+id/progressTenagaKerja"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/rvTenagaKerja"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/rvTenagaKerja" />
+
+    <TextView
+        android:id="@+id/tvEmptyTenagaKerja"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:gravity="center"
+        android:text="Belum ada data tenaga kerja"
+        android:textColor="@color/app_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/rvTenagaKerja"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/rvTenagaKerja" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

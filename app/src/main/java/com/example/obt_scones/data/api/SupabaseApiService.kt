@@ -19,6 +19,9 @@ interface SupabaseApiService {
     @GET("tenaga_kerja")
     suspend fun getTenagaKerja(): Response<List<TenagaKerjaModel>>
 
+    @GET("tenaga_kerja")
+    suspend fun getTenagaKerjaById(@Query("id") idEq: String): Response<List<TenagaKerjaModel>>
+
     @POST("tenaga_kerja")
     suspend fun insertTenagaKerja(@Body data: TenagaKerjaModel): Response<List<TenagaKerjaModel>>
 
@@ -31,6 +34,9 @@ interface SupabaseApiService {
     // --- PELATIHAN (CRUD) ---
     @GET("pelatihan")
     suspend fun getPelatihan(): Response<List<PelatihanModel>>
+
+    @GET("pelatihan")
+    suspend fun getPelatihanById(@Query("id") idEq: String): Response<List<PelatihanModel>>
 
     @POST("pelatihan")
     suspend fun insertPelatihan(@Body data: PelatihanModel): Response<List<PelatihanModel>>

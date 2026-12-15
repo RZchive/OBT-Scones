@@ -81,6 +81,12 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".DetailPelatihanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DetailTenagaKerjaActivity"
+            android:exported="false" />
+        <activity
             android:name=".DetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
