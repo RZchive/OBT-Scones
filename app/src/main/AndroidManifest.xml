@@ -89,7 +89,10 @@
             android:name=".FaqActivity"
             android:exported="false" />
         <activity
-            android:name=".DetailActivity"
+            android:name=".DetailPesertaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FormPesertaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

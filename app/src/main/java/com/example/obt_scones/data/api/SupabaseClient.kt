@@ -1,7 +1,11 @@
 package com.example.obt_scones.data.api
 
+import com.google.gson.GsonBuilder
 import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
@@ -33,5 +37,14 @@ object SupabaseClient {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(SupabaseApiService::class.java)
+    }
+
+    /** Kolom yang diambil untuk peserta beserta relasinya */
+    const val SELECT_PESERTA = "*,tenaga_kerja(*),pelatihan(*)"
+
+    /** Membuat body JSON yang tetap menyertakan field bernilai null */
+    fun jsonBody(data: Map<String, Any?>): RequestBody {
+        val json = GsonBuilder().serializeNulls().create().toJson(data)
+        return json.toRequestBody("application/json".toMediaType())
     }
 }

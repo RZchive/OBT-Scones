@@ -16,5 +16,13 @@
         <item name="cornerSize">16dp</item>
     </style>
 
+    <!-- Chip filter (tab Peserta) -->
+    <style name="Widget.OBTScones.FilterChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_filter_bg</item>
+        <item name="android:textColor">@color/chip_filter_text</item>
+        <item name="chipStrokeColor">@color/card_stroke</item>
+        <item name="checkedIconTint">@color/primary_sky_blue</item>
+    </style>
+
     <style name="Theme.OBTScones" parent="Base.Theme.OBTScones" />
 </resources>

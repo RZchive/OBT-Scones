@@ -1,8 +1,10 @@
 package com.example.obt_scones.data.api
 
 import com.example.obt_scones.model.PelatihanModel
+import com.example.obt_scones.model.PesertaPelatihanModel
 import com.example.obt_scones.model.TenagaKerjaModel
 import com.example.obt_scones.model.UserModel
+import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -46,4 +48,28 @@ interface SupabaseApiService {
 
     @DELETE("pelatihan")
     suspend fun deletePelatihan(@Query("id") idEq: String): Response<Void>
+
+    // --- PESERTA PELATIHAN (CRUD) ---
+    // select: "*,tenaga_kerja(*),pelatihan(*)" agar data tenaga kerja & pelatihan ikut terambil
+    @GET("peserta_pelatihan")
+    suspend fun getPesertaPelatihan(
+        @Query("select") select: String,
+        @Query("order") order: String
+    ): Response<List<PesertaPelatihanModel>>
+
+    @GET("peserta_pelatihan")
+    suspend fun getPesertaPelatihanById(
+        @Query("id") idEq: String,
+        @Query("select") select: String
+    ): Response<List<PesertaPelatihanModel>>
+
+    // Body berupa JSON mentah supaya "nilai": null tetap terkirim saat nilai dikosongkan
+    @POST("peserta_pelatihan")
+    suspend fun insertPesertaPelatihan(@Body body: RequestBody): Response<List<PesertaPelatihanModel>>
+
+    @PATCH("peserta_pelatihan")
+    suspend fun updatePesertaPelatihan(@Query("id") idEq: String, @Body body: RequestBody): Response<List<PesertaPelatihanModel>>
+
+    @DELETE("peserta_pelatihan")
+    suspend fun deletePesertaPelatihan(@Query("id") idEq: String): Response<Void>
 }

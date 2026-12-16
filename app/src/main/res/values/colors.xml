@@ -18,6 +18,7 @@
     <color name="status_error">#FF5252</color>
     <color name="status_success">#2E7D32</color>
     <color name="chip_background">#E3F4FB</color>
+    <color name="status_error_bg">#FFEBEE</color>
     <color name="status_success_bg">#E8F5E9</color>
 
     <!-- Warna tetap (tidak berubah di dark mode) -->

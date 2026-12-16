@@ -11,5 +11,6 @@
     <color name="status_error">#FF6E6E</color>
     <color name="status_success">#81C784</color>
     <color name="chip_background">#16313D</color>
+    <color name="status_error_bg">#3A1D1D</color>
     <color name="status_success_bg">#1B3A1F</color>
 </resources>
