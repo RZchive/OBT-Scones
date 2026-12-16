@@ -113,8 +113,8 @@ class DetailTenagaKerjaActivity : AppCompatActivity() {
 
         Glide.with(this)
             .load(data.foto)
-            .placeholder(R.drawable.userlogin)
-            .error(R.drawable.userlogin)
+            .placeholder(R.drawable.ic_avatar_placeholder)
+            .error(R.drawable.ic_avatar_placeholder)
             .centerCrop()
             .into(binding.ivFotoTenagaKerja)
 

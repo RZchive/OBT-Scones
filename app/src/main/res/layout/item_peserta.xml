@@ -23,7 +23,7 @@
             android:layout_height="44dp"
             android:contentDescription="Avatar"
             android:scaleType="centerCrop"
-            android:src="@drawable/userlogin"
+            android:src="@drawable/ic_avatar_placeholder"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.OBTScones.Circle" />
 
         <LinearLayout
@@ -52,10 +52,12 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:contentDescription="Arrow"
-            android:src="@android:drawable/ic_media_play" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="›"
+            android:textColor="@color/text_hint"
+            android:textSize="26sp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

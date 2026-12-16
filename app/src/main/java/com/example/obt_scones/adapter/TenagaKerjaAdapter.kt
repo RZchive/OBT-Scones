@@ -32,8 +32,8 @@ class TenagaKerjaAdapter(
         holder.tvNik.text = "NIK: ${item.nik ?: "-"}"
         Glide.with(holder.itemView)
             .load(item.foto)
-            .placeholder(R.drawable.userlogin)
-            .error(R.drawable.userlogin)
+            .placeholder(R.drawable.ic_avatar_placeholder)
+            .error(R.drawable.ic_avatar_placeholder)
             .centerCrop()
             .into(holder.ivAvatar)
         holder.itemView.setOnClickListener { onItemClick(item) }

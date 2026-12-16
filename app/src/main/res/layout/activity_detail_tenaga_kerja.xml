@@ -54,7 +54,7 @@
                     android:contentDescription="Foto Tenaga Kerja"
                     android:padding="3dp"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/userlogin"
+                    android:src="@drawable/ic_avatar_placeholder"
                     app:shapeAppearanceOverlay="@style/ShapeAppearance.OBTScones.Circle"
                     app:strokeColor="@color/white"
                     app:strokeWidth="3dp" />

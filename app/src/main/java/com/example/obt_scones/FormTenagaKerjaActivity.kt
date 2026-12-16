@@ -76,8 +76,8 @@ class FormTenagaKerjaActivity : AppCompatActivity() {
             existingFoto = intent.getStringExtra("EXTRA_FOTO")?.ifEmpty { null }
             if (existingFoto != null) {
                 Glide.with(this).load(existingFoto)
-                    .placeholder(R.drawable.userlogin)
-                    .error(R.drawable.userlogin)
+                    .placeholder(R.drawable.ic_avatar_placeholder)
+                    .error(R.drawable.ic_avatar_placeholder)
                     .centerCrop()
                     .into(binding.ivFoto)
             }
